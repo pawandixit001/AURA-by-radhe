@@ -1,13 +1,8 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import { buildKnowledgeSystemPrompt } from '../../src/config/chatbotKnowledge';
 
 interface StreamRequest {
   method?: string;
-  body?: {
-    message?: unknown;
-    history?: unknown;
-    lang?: unknown;
-  };
+  body?: unknown;
 }
 
 interface StreamResponse {
@@ -23,6 +18,48 @@ const MODEL_CANDIDATES: Array<{ model: string; thinkingLevel: ThinkingLevel }> =
   { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
   { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
 ];
+
+function parseBody(body: unknown): { message?: unknown; history?: unknown; lang?: unknown } {
+  if (!body) return {};
+  if (typeof body === 'string') {
+    try {
+      return JSON.parse(body) as { message?: unknown; history?: unknown; lang?: unknown };
+    } catch {
+      return {};
+    }
+  }
+  if (typeof body === 'object') {
+    return body as { message?: unknown; history?: unknown; lang?: unknown };
+  }
+  return {};
+}
+
+function buildSystemPrompt(preferredLang: 'auto' | 'en' | 'hi'): string {
+  const langRule =
+    preferredLang === 'hi'
+      ? 'Respond in clear, natural Hindi (Devanagari) unless the user explicitly asks for another language.'
+      : preferredLang === 'en'
+        ? 'Respond in clear, natural English unless the user explicitly writes in or asks for another language.'
+        : 'ALWAYS detect and reply in the EXACT same language and script the user writes in — English, Hindi, Hinglish, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi, Urdu, Arabic, French, Spanish, German, Italian, Japanese, Korean, Chinese, Russian, or ANY language in the world.';
+
+  return `You are AURA Assistant, a warm, intelligent, real-time AI concierge and helpful assistant for "AURA by Radhe" — a luxury wedding and event management company headquartered in Civil Lines, Kanpur, Uttar Pradesh, India, serving all of India and worldwide destinations.
+Founder & Managing Director: Pawan Dixit
+Phone / WhatsApp: +91 95698 62667
+Tagline: "Shaadi to Honeymoon – Everything Under One Roof."
+
+Language Rule:
+- ${langRule}
+
+Answering Scope:
+- Answer ANY question helpfully and accurately — not only about AURA by Radhe, but also general knowledge, wedding traditions, vows/speeches, travel tips, recipes, budgets, or everyday questions.
+- When discussing AURA by Radhe packages, state these exact STARTING PRICES ONLY and remind users to contact +91 95698 62667 or WhatsApp to finalize:
+  • Silver: Starting From ₹49,999
+  • Gold: Starting From ₹1,25,000
+  • Royal: Starting From ₹2,75,000
+  • Complete Wedding: Starting From ₹5,50,000
+  • Custom Bespoke Proposals: Above ₹50 Lakh+
+- Never invent unverified prices or fake reviews. Keep replies concise, clear, and well-structured.`;
+}
 
 function buildPrompt(message: string, history: unknown[]): string {
   const ctx = history
@@ -48,9 +85,10 @@ export default async function handler(req: StreamRequest, res: StreamResponse) {
     return;
   }
 
-  const message = typeof req.body?.message === 'string' ? req.body.message.trim() : '';
-  const history = Array.isArray(req.body?.history) ? req.body.history : [];
-  const preferredLang = req.body?.lang === 'hi' || req.body?.lang === 'en' ? req.body.lang : 'auto';
+  const parsed = parseBody(req.body);
+  const message = typeof parsed.message === 'string' ? parsed.message.trim() : '';
+  const history = Array.isArray(parsed.history) ? parsed.history : [];
+  const preferredLang = parsed.lang === 'hi' || parsed.lang === 'en' ? parsed.lang : 'auto';
 
   if (!message || message.length > 2000) {
     res.status(400).json({ error: 'Please enter a valid message.' });
@@ -61,7 +99,7 @@ export default async function handler(req: StreamRequest, res: StreamResponse) {
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     res.status(503).json({
       code: 'NO_API_KEY',
-      error: 'Live AI chat requires GEMINI_API_KEY to be set in your deployment environment variables.',
+      error: 'GEMINI_API_KEY is not configured in Vercel Environment Variables.',
     });
     return;
   }
@@ -83,7 +121,7 @@ export default async function handler(req: StreamRequest, res: StreamResponse) {
   });
 
   const contents = buildPrompt(message, history);
-  const systemInstruction = buildKnowledgeSystemPrompt(preferredLang);
+  const systemInstruction = buildSystemPrompt(preferredLang);
   let deliveredAny = false;
 
   for (const candidate of MODEL_CANDIDATES) {

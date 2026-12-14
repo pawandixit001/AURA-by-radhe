@@ -148,12 +148,38 @@ export function AuraAssistant() {
           isNoKey = data.code === 'NO_API_KEY';
         }
 
+        // If the streaming endpoint isn't available (e.g. host buffering or route fallback), try /api/chat once
+        if (!isNoKey) {
+          try {
+            const fallbackRes = await fetch('/api/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: trimmed,
+                lang,
+                history: historyPayload,
+              }),
+              signal: controller.signal,
+            });
+            const fallbackType = fallbackRes.headers.get('content-type') || '';
+            if (fallbackRes.ok && fallbackType.includes('application/json')) {
+              const fallbackData = (await fallbackRes.json()) as { reply?: string };
+              if (fallbackData.reply) {
+                upsertAssistant(fallbackData.reply);
+                return;
+              }
+            }
+          } catch {
+            // Continue to honest error handling below
+          }
+        }
+
         const quick = getQuickInfoMatch(trimmed, lang);
         if (quick) {
           upsertAssistant(
             quick,
             isNoKey
-              ? 'Quick info • Add a Gemini API key in Settings > Secrets for full real-time AI answers in every language.'
+              ? 'Quick info • Add GEMINI_API_KEY in your hosting environment variables for full real-time AI answers in every language.'
               : 'Quick info • Live AI is temporarily unavailable.'
           );
         } else {
