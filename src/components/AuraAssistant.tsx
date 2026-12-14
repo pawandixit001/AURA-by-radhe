@@ -191,6 +191,9 @@ export function AuraAssistant() {
             currentEvent = 'message';
             continue;
           }
+          if (line.startsWith(':')) {
+            continue;
+          }
           if (line.startsWith('event:')) {
             currentEvent = line.slice(6).trim();
             continue;
@@ -220,8 +223,25 @@ export function AuraAssistant() {
       }
 
       if (!accumulated.trim() && !addedAssistantBubble) {
+        const retryRes = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: trimmed,
+            lang,
+            history: historyPayload,
+          }),
+          signal: controller.signal,
+        });
+        if (retryRes.ok) {
+          const retryData = (await retryRes.json()) as { reply?: string };
+          if (retryData.reply) {
+            upsertAssistant(retryData.reply);
+            return;
+          }
+        }
         upsertAssistant(
-          'Could not generate a response right now. Please try again.'
+          'AI service is busy right now. Please try again in a moment.'
         );
       }
     } catch (err) {

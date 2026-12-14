@@ -192,6 +192,45 @@ async function startServer() {
   const normalizePreferredLang = (val: unknown): 'auto' | 'en' | 'hi' =>
     val === 'hi' || val === 'en' ? val : 'auto';
 
+  const CHAT_MODEL_CANDIDATES: Array<{
+    model: string;
+    thinkingLevel: ThinkingLevel;
+  }> = [
+    { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
+    { model: 'gemini-3.5-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
+    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
+  ];
+
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  const classifyGeminiError = (error: unknown): { status: number; message: string } => {
+    const err = error as { status?: number; message?: string };
+    const status = typeof err?.status === 'number' ? err.status : 0;
+    const msg = String(err?.message ?? '');
+    if (status === 401 || status === 403 || msg.includes('PERMISSION_DENIED') || msg.includes('API_KEY_INVALID')) {
+      return {
+        status: 403,
+        message: 'Your Gemini API key appears invalid or lacks permission. Please verify GEMINI_API_KEY in Settings > Secrets.',
+      };
+    }
+    if (status === 429 || msg.includes('RESOURCE_EXHAUSTED')) {
+      return {
+        status: 429,
+        message: 'AI rate limit reached. Please wait a few seconds and try again.',
+      };
+    }
+    if (status === 503 || msg.includes('UNAVAILABLE') || msg.includes('high demand')) {
+      return {
+        status: 503,
+        message: 'AI service is busy right now due to high demand. Please try again in a few seconds.',
+      };
+    }
+    return {
+      status: 502,
+      message: 'AI concierge service is temporarily unavailable. Please try again shortly.',
+    };
+  };
+
   app.post('/api/chat', async (req, res) => {
     const message =
       typeof req.body?.message === 'string' ? req.body.message.trim() : '';
@@ -213,31 +252,43 @@ async function startServer() {
       return;
     }
 
-    try {
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: buildChatPrompt(message, history),
-        config: {
-          systemInstruction: buildKnowledgeSystemPrompt(preferredLang),
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        },
-      });
+    const contents = buildChatPrompt(message, history);
+    const systemInstruction = buildKnowledgeSystemPrompt(preferredLang);
+    let lastError: unknown = null;
 
-      const reply = response.text?.trim();
-      if (!reply) {
-        res.status(502).json({
-          error: 'Could not generate a response right now.',
+    for (let i = 0; i < CHAT_MODEL_CANDIDATES.length; i++) {
+      const candidate = CHAT_MODEL_CANDIDATES[i];
+      try {
+        const response = await ai.models.generateContent({
+          model: candidate.model,
+          contents,
+          config: {
+            systemInstruction,
+            thinkingConfig: { thinkingLevel: candidate.thinkingLevel },
+          },
         });
-        return;
-      }
 
-      res.json({ reply });
-    } catch (error) {
-      console.error('Gemini API error:', error);
-      res.status(502).json({
-        error: 'AI concierge service is temporarily unavailable.',
-      });
+        const reply = response.text?.trim();
+        if (reply) {
+          res.json({ reply, model: candidate.model });
+          return;
+        }
+      } catch (error) {
+        lastError = error;
+        console.error(`Gemini chat error (${candidate.model}, attempt ${i + 1}):`, error);
+        const info = classifyGeminiError(error);
+        if (info.status === 403) {
+          res.status(403).json({ error: info.message });
+          return;
+        }
+        if (i < CHAT_MODEL_CANDIDATES.length - 1) {
+          await sleep(500 * (i + 1));
+        }
+      }
     }
+
+    const info = classifyGeminiError(lastError);
+    res.status(info.status).json({ error: info.message });
   });
 
   // Real-time Server-Sent Events (SSE) streaming endpoint for AURA Assistant
@@ -265,56 +316,88 @@ async function startServer() {
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
     res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
     res.flushHeaders?.();
+    res.write(': connected\n\n');
 
     let closed = false;
+    const heartbeat = setInterval(() => {
+      if (!closed && !res.writableEnded) {
+        res.write(': ping\n\n');
+      }
+    }, 8000);
+
     res.on('close', () => {
       if (!res.writableEnded) {
         closed = true;
       }
+      clearInterval(heartbeat);
     });
 
     const sendEvent = (event: string, data: unknown) => {
-      if (closed) return;
+      if (closed || res.writableEnded) return;
       res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
     };
 
-    try {
-      const stream = await ai.models.generateContentStream({
-        model: 'gemini-4-hydrogen',
-        contents: buildChatPrompt(message, history),
-        config: {
-          systemInstruction: buildKnowledgeSystemPrompt(preferredLang),
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        },
-      });
+    const contents = buildChatPrompt(message, history);
+    const systemInstruction = buildKnowledgeSystemPrompt(preferredLang);
+    let lastError: unknown = null;
+    let deliveredAny = false;
 
-      let fullText = '';
-      for await (const chunk of stream) {
+    try {
+      for (let i = 0; i < CHAT_MODEL_CANDIDATES.length; i++) {
         if (closed) break;
-        const delta = chunk.text ?? '';
-        if (delta) {
-          fullText += delta;
-          sendEvent('chunk', { text: delta });
+        const candidate = CHAT_MODEL_CANDIDATES[i];
+        try {
+          const stream = await ai.models.generateContentStream({
+            model: candidate.model,
+            contents,
+            config: {
+              systemInstruction,
+              thinkingConfig: { thinkingLevel: candidate.thinkingLevel },
+            },
+          });
+
+          for await (const chunk of stream) {
+            if (closed) break;
+            const delta = chunk.text ?? '';
+            if (delta) {
+              deliveredAny = true;
+              sendEvent('chunk', { text: delta });
+            }
+          }
+
+          if (deliveredAny || closed) {
+            break;
+          }
+        } catch (error) {
+          lastError = error;
+          console.error(`Gemini stream error (${candidate.model}, attempt ${i + 1}):`, error);
+          if (deliveredAny) break;
+          const info = classifyGeminiError(error);
+          if (info.status === 403) {
+            sendEvent('error', { error: info.message });
+            clearInterval(heartbeat);
+            if (!closed && !res.writableEnded) res.end();
+            return;
+          }
+          if (i < CHAT_MODEL_CANDIDATES.length - 1) {
+            await sleep(500 * (i + 1));
+          }
         }
       }
 
       if (!closed) {
-        if (!fullText.trim()) {
-          sendEvent('error', {
-            error: 'Could not generate a response right now. Please try again.',
-          });
+        if (!deliveredAny) {
+          const info = classifyGeminiError(lastError);
+          sendEvent('error', { error: info.message });
         } else {
           sendEvent('done', { done: true });
         }
         res.end();
       }
-    } catch (error) {
-      console.error('Gemini streaming API error:', error);
-      sendEvent('error', {
-        error: 'AI service is temporarily unavailable. Please try again shortly.',
-      });
-      if (!closed) res.end();
+    } finally {
+      clearInterval(heartbeat);
     }
   });
 

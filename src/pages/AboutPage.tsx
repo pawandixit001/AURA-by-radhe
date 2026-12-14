@@ -55,11 +55,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section className="relative bg-[#0B0B0B] text-[#F8F4EC] overflow-hidden border-b border-[#C6A15B]/45">
         <div className="absolute inset-0">
           <ThemeImage
-            src="/images/about_hero_heritage.jpg"
-            alt="Serene Indian royal heritage palace verandah at twilight with brass oil lamps and ivory drapery"
+            src="/images/about_hero_atelier.jpg"
+            alt="Quiet Indian heritage palace courtyard salon at twilight with sandstone arches, reflecting pool, brass lanterns, and sheer ivory silk drapery"
             fallbackLabel={SITE_CONFIG.brandName}
             priority
-            className="w-full h-full object-cover object-center opacity-90"
+            className="w-full h-full object-cover object-center opacity-95"
           />
           <div
             className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B]/92 via-[#0B0B0B]/62 to-[#0B0B0B]/28"
@@ -167,8 +167,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="p-2.5 bg-white border border-[#C6A15B]/45 shadow-[0_20px_50px_rgba(11,11,11,0.1)]">
               <div className="aspect-[4/3] w-full overflow-hidden bg-[#0B0B0B]">
                 <ThemeImage
-                  src={SITE_CONFIG.hero.secondaryImage}
-                  alt="Symmetrical royal palace courtyard banquet crafted by AURA by Radhe"
+                  src="/images/about_story_atelier.jpg"
+                  alt="AURA by Radhe luxury wedding design atelier table with white orchids, brass candlesticks, deep burgundy velvet, champagne gold brocade, and handmade stationery"
                   fallbackLabel={SITE_CONFIG.brandName}
                   priority
                   className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
