@@ -223,7 +223,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 2. Classic House Philosophy Split */}
       <section className="py-20 md:py-28 bg-[#F8F4EC]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-          <div className="lg:col-span-6 relative p-2 bg-white border border-[#C6A15B]/45 shadow-[0_14px_40px_rgba(11,11,11,0.1)] self-center w-full">
+          <div className="lg:col-span-6 relative p-2.5 bg-white border border-[#C6A15B]/45 shadow-[0_18px_45px_rgba(11,11,11,0.1)] self-center w-full">
             <div className="aspect-[4/3] w-full overflow-hidden bg-[#0B0B0B]">
               <ThemeImage
                 src={SITE_CONFIG.hero.secondaryImage}
@@ -232,6 +232,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 priority
                 className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
               />
+            </div>
+            <div className="pt-3 pb-1 px-1 flex items-center justify-between text-[#6A6763]">
+              <span className="font-label text-[10px] font-bold uppercase tracking-[0.16em] text-[#775A1A]">
+                AURA House Standard
+              </span>
+              <span className="font-display italic text-[14px]">
+                Quiet perfection in every detail
+              </span>
             </div>
           </div>
 
@@ -408,14 +416,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </p>
               </div>
 
-              <ul className="flex flex-col gap-2.5 pt-3 border-t border-[#E6DCD2]">
+              <ul className="divide-y divide-[#EFE8DF] border-y border-[#EFE8DF]">
                 {activeService.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 font-body text-[14px] leading-[21px] text-[#0B0B0B]"
+                    className="py-2.5 flex items-start gap-3 font-body text-[14px] leading-[21px] text-[#0B0B0B]"
                   >
-                    <Check
-                      className="w-4 h-4 text-[#641C32] shrink-0 mt-0.5"
+                    <span
+                      className="w-1.5 h-1.5 rotate-45 bg-[#C6A15B] shrink-0 mt-2"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
