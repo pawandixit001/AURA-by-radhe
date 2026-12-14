@@ -1,0 +1,6 @@
+{
+  "name": "AURA by Radhe — Signature Themes",
+  "description": "Explore 26 curated luxury wedding, engagement, birthday, anniversary, devotional, and corporate decoration themes by AURA by Radhe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
