@@ -250,14 +250,34 @@ export function VenueLocatorMap() {
                 </GoogleMap>
               </APIProvider>
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center gap-3">
-                <MapPin className="w-8 h-8 text-[#C6A15B]" aria-hidden="true" />
-                <h3 className="font-display text-[22px] font-semibold text-[#0B0B0B]">
-                  Interactive Map Unavailable
-                </h3>
-                <p className="font-body text-[14px] text-[#474646] max-w-sm">
-                  The Google Maps API key is not configured yet. Browse all destination hubs in the panel alongside.
-                </p>
+              <div className="w-full h-full relative bg-[#F8F4EC]">
+                <iframe
+                  title={`Map of ${selectedHub.city}, ${selectedHub.region}`}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(`${selectedHub.city}, ${selectedHub.region}`)}&t=&z=${selectedHub.zoom}&ie=UTF8&iwloc=&output=embed`}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-[290px] bg-white/95 backdrop-blur-sm border border-[#C6A15B]/60 rounded-[4px] p-3 shadow-md flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 font-label text-[10px] font-bold uppercase tracking-[0.1em] text-[#775A1A]">
+                      <MapPin className="w-3 h-3 text-[#641C32]" aria-hidden="true" />
+                      {selectedHub.role}
+                    </span>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${selectedHub.city}, ${selectedHub.region}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-label text-[10px] font-bold uppercase tracking-[0.08em] text-[#641C32] underline underline-offset-2 hover:text-[#3F0017]"
+                    >
+                      Open Map
+                    </a>
+                  </div>
+                  <p className="font-display text-[17px] leading-[21px] font-semibold text-[#0B0B0B]">
+                    {selectedHub.city}, {selectedHub.region}
+                  </p>
+                </div>
               </div>
             )}
           </div>
