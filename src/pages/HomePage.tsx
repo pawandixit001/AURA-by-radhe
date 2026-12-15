@@ -756,23 +756,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {SITE_CONFIG.packages.map((pkg) => (
+            {SITE_CONFIG.packages.map((pkg, idx) => (
               <div
                 key={pkg.id}
-                className={`p-7 flex flex-col justify-between gap-6 border ${
+                className={`p-7 flex flex-col justify-between gap-6 border border-t-2 border-t-[#C6A15B] ${
                   pkg.featured
-                    ? 'bg-[#0B0B0B] text-[#F8F4EC] border-[#C6A15B]'
-                    : 'bg-[#FAF8F4] text-[#0B0B0B] border-[#D9C1C4]'
+                    ? 'bg-[#0B0B0B] text-[#F8F4EC] border-[#C6A15B] shadow-[0_18px_44px_rgba(11,11,11,0.16)]'
+                    : 'bg-[#FAF8F4] text-[#0B0B0B] border-[#E6DCD2]'
                 }`}
               >
                 <div className="flex flex-col gap-2">
-                  <span
-                    className={`font-label text-[10px] font-bold uppercase tracking-[0.14em] ${
-                      pkg.featured ? 'text-[#C6A15B]' : 'text-[#775A1A]'
-                    }`}
-                  >
-                    {pkg.featured ? 'Most Requested · Starting Price' : 'Starting Price'}
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`font-label text-[10px] font-bold uppercase tracking-[0.14em] ${
+                        pkg.featured ? 'text-[#C6A15B]' : 'text-[#775A1A]'
+                      }`}
+                    >
+                      {pkg.featured ? 'Most Requested' : 'Starting Price'}
+                    </span>
+                    <span className="font-display text-[15px] font-semibold text-[#C6A15B] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
                   <h3 className="font-display text-[28px] font-semibold">
                     {pkg.name}
                   </h3>

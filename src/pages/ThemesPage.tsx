@@ -4,11 +4,13 @@ import {
   THEMES,
   type ThemeItem,
 } from '../data/themes';
+import { getWhatsAppLink } from '../config/siteConfig';
 import { HeroBanner } from '../components/HeroBanner';
 import { FilterBar, type ThemeFilter } from '../components/FilterBar';
 import { ThemeCard } from '../components/ThemeCard';
 import { ThemeDetailModal } from '../components/ThemeDetailModal';
 import { SmartThemeMatcher } from '../components/SmartThemeMatcher';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 interface ThemesPageProps {
   shortlistIds: string[];
@@ -57,7 +59,7 @@ export function ThemesPage({
   };
 
   return (
-    <div>
+    <div className="bg-[#F8F4EC]">
       <HeroBanner />
 
       <SmartThemeMatcher
@@ -74,13 +76,13 @@ export function ThemesPage({
         counts={counts}
       />
 
-      <section className="py-12 md:py-20 bg-[#F8F4EC]">
+      <section className="py-16 md:py-24 bg-[#F8F4EC]">
         <div
           ref={collectionsRef}
           id="themes-collections"
-          className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col gap-16 md:gap-20 scroll-mt-36"
+          className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col gap-20 md:gap-24 scroll-mt-36"
         >
-          {COLLECTIONS.map((collection) => {
+          {COLLECTIONS.map((collection, colIdx) => {
             const items = visibleThemes.filter(
               (t) => t.collectionId === collection.id
             );
@@ -90,24 +92,33 @@ export function ThemesPage({
               <div
                 key={collection.id}
                 id={`collection-${collection.id}`}
-                className="flex flex-col gap-6 scroll-mt-36"
+                className="flex flex-col gap-8 scroll-mt-36"
               >
-                <div className="border-t-2 border-[#C6A15B] pt-4 flex flex-col md:flex-row md:items-end justify-between gap-2">
-                  <div className="flex flex-col gap-1">
-                    <span className="font-label text-[12px] font-bold uppercase text-[#775A1A] tracking-[0.1em]">
-                      Curated Collection
-                    </span>
-                    <h2 className="font-display text-[30px] leading-[36px] md:text-[36px] md:leading-[42px] font-semibold text-[#0B0B0B]">
+                <div className="border-t-2 border-[#C6A15B] pt-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-3">
+                      <span className="font-display text-[20px] leading-none font-semibold text-[#C6A15B] tabular-nums">
+                        {String(colIdx + 1).padStart(2, '0')}
+                      </span>
+                      <span
+                        className="h-[1px] w-7 bg-[#C6A15B]/70"
+                        aria-hidden="true"
+                      />
+                      <span className="font-label text-[11px] font-bold uppercase text-[#775A1A] tracking-[0.16em]">
+                        Curated Collection
+                      </span>
+                    </div>
+                    <h2 className="font-display text-[32px] leading-[38px] md:text-[42px] md:leading-[48px] font-semibold text-[#0B0B0B]">
                       {collection.title}
                     </h2>
                   </div>
-                  <p className="font-body text-[14px] leading-[20px] text-[#474646] max-w-md">
+                  <p className="font-body text-[14px] leading-[22px] text-[#474646] max-w-md">
                     {collection.description}
                   </p>
                 </div>
 
                 <div
-                  className={`grid ${collection.columnsClass} gap-6 items-stretch`}
+                  className={`grid ${collection.columnsClass} gap-7 items-stretch`}
                 >
                   {items.map((theme) => (
                     <ThemeCard
@@ -122,6 +133,38 @@ export function ThemesPage({
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Dignified Bespoke Styling Closing Band */}
+      <section className="bg-[#0B0B0B] text-[#F8F4EC] py-16 md:py-20 border-t border-[#C6A15B]/35">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <div className="flex items-center gap-3">
+              <div className="h-[1px] w-10 bg-[#C6A15B]" aria-hidden="true" />
+              <span className="font-label text-[11px] font-bold uppercase tracking-[0.18em] text-[#C6A15B]">
+                Bespoke Art Direction
+              </span>
+            </div>
+            <h2 className="font-display text-[30px] md:text-[38px] leading-[36px] md:leading-[44px] font-semibold text-white">
+              Have a Vision Beyond Our 26 Signature Themes?
+            </h2>
+            <p className="font-body text-[14px] md:text-[15px] leading-[24px] text-[#C9C6C5]">
+              Our design atelier creates custom mandaps, floral palettes, and
+              architectural lighting concepts tailored solely to your venue.
+            </p>
+          </div>
+          <a
+            href={getWhatsAppLink(
+              'Hello AURA by Radhe, I would like to discuss a custom theme design for my celebration.'
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#C6A15B] text-[#271900] font-label text-[11px] font-bold uppercase tracking-[0.12em] hover:bg-[#FFEFD7] transition-colors shrink-0"
+          >
+            <WhatsAppIcon className="w-4 h-4 text-[#271900]" />
+            <span>Discuss Custom Theme</span>
+          </a>
         </div>
       </section>
 

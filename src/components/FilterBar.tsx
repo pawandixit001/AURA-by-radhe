@@ -18,11 +18,11 @@ export function FilterBar({
   return (
     <section
       aria-label="Filter signature themes"
-      className="sticky top-20 z-30 bg-white/95 backdrop-blur-sm border-b border-[#D9C1C4] shadow-[0_2px_12px_rgba(11,11,11,0.04)]"
+      className="sticky top-[72px] z-30 bg-white/95 backdrop-blur-sm border-b border-[#E6DCD2] shadow-[0_2px_12px_rgba(11,11,11,0.03)]"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-6">
         <div
-          className="flex items-center gap-6 overflow-x-auto no-scrollbar"
+          className="flex items-center gap-7 overflow-x-auto no-scrollbar"
           role="tablist"
           aria-label="Theme Categories"
         >
@@ -36,15 +36,15 @@ export function FilterBar({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onFilterChange(tab.id)}
-                className={`py-4 border-b-2 font-label text-[12px] font-bold uppercase tracking-[0.08em] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer flex items-center gap-1.5 ${
+                className={`py-4 border-b-2 font-label text-[11px] font-bold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer flex items-center gap-1.5 ${
                   isActive
                     ? 'border-[#641C32] text-[#641C32]'
-                    : 'border-transparent text-[#474646] hover:text-[#0B0B0B]'
+                    : 'border-transparent text-[#5B5956] hover:text-[#0B0B0B] hover:border-[#C6A15B]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[11px] tabular-nums ${
+                  className={`text-[10px] tabular-nums ${
                     isActive ? 'text-[#C6A15B]' : 'text-[#8C8984]'
                   }`}
                 >
@@ -56,14 +56,14 @@ export function FilterBar({
         </div>
 
         <div className="flex items-center gap-4 pb-3 md:pb-0 md:py-2 whitespace-nowrap shrink-0">
-          <p className="font-body text-[14px] text-[#474646] tabular-nums">
+          <p className="font-label text-[10px] font-bold uppercase tracking-[0.14em] text-[#775A1A] tabular-nums">
             Showing {visibleCount} Theme{visibleCount === 1 ? '' : 's'}
           </p>
           {activeFilter !== 'all' && (
             <button
               type="button"
               onClick={() => onFilterChange('all')}
-              className="font-label text-[11px] font-bold uppercase tracking-[0.08em] text-[#775A1A] hover:text-[#641C32] underline underline-offset-4 cursor-pointer transition-colors"
+              className="font-label text-[10px] font-bold uppercase tracking-[0.12em] text-[#641C32] hover:text-[#3F0017] underline underline-offset-4 cursor-pointer transition-colors"
             >
               Show All
             </button>

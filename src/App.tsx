@@ -155,7 +155,7 @@ export default function App() {
       case '/packages':
         return <PackagesPage onNavigate={navigate} />;
       case '/gallery':
-        return <GalleryPage />;
+        return <GalleryPage onNavigate={navigate} />;
       case '/contact':
         return (
           <ContactPage

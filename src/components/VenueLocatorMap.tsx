@@ -154,32 +154,32 @@ export function VenueLocatorMap() {
     : null;
 
   return (
-    <section className="py-16 md:py-24 bg-white border-t border-[#D9C1C4]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col gap-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D9C1C4] pb-6">
+    <section className="py-20 md:py-28 bg-white border-t border-[#E6DCD2]">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col gap-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#E6DCD2] pb-6">
           <div className="flex flex-col gap-2 max-w-2xl">
-            <span className="inline-flex items-center gap-2 font-label text-[11px] font-bold uppercase tracking-[0.14em] text-[#775A1A]">
+            <span className="inline-flex items-center gap-2 font-label text-[11px] font-bold uppercase tracking-[0.18em] text-[#775A1A]">
               <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Pan-India & Global Reach</span>
+              <span>Pan-India &amp; Global Reach</span>
             </span>
-            <h2 className="font-display text-[32px] leading-[38px] md:text-[40px] md:leading-[46px] font-semibold text-[#0B0B0B]">
-              Signature Wedding & Honeymoon Hubs
+            <h2 className="font-display text-[32px] leading-[38px] md:text-[42px] md:leading-[48px] font-semibold text-[#0B0B0B] [text-wrap:balance]">
+              Signature Wedding &amp; Honeymoon Hubs
             </h2>
-            <p className="font-body text-[15px] leading-[24px] text-[#474646]">
+            <p className="font-body text-[15px] leading-[25px] text-[#5B5956]">
               Explore our Kanpur headquarters, premier Indian heritage cities, and curated international wedding and honeymoon destinations.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start md:self-auto">
+          <div className="flex items-center border border-[#E6DCD2] bg-[#F8F4EC]/70 p-0.5 self-start md:self-auto">
             {(['All', 'India', 'Global'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setFilterRole(tab)}
-                className={`px-4 py-2 rounded-[4px] font-label text-[11px] font-bold uppercase tracking-[0.09em] border transition-colors cursor-pointer ${
+                className={`px-4 py-2 font-label text-[10px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap ${
                   filterRole === tab
-                    ? 'bg-[#0B0B0B] text-[#C6A15B] border-[#0B0B0B]'
-                    : 'bg-[#F8F4EC] text-[#474646] border-[#D9C1C4] hover:border-[#641C32]'
+                    ? 'bg-[#0B0B0B] text-[#FFEFD7]'
+                    : 'text-[#5B5956] hover:text-[#0B0B0B]'
                 }`}
               >
                 {tab}
@@ -188,9 +188,9 @@ export function VenueLocatorMap() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
           {/* Interactive Map Canvas */}
-          <div className="lg:col-span-8 rounded-[4px] overflow-hidden border border-[#D9C1C4] bg-[#F8F4EC] min-h-[460px] h-[460px] relative">
+          <div className="lg:col-span-8 overflow-hidden border border-[#E6DCD2] border-t-2 border-t-[#C6A15B] bg-[#F8F4EC] min-h-[460px] h-[460px] relative shadow-[0_12px_34px_rgba(11,11,11,0.05)]">
             {apiKey ? (
               <APIProvider apiKey={apiKey} language="en" region="IN">
                 <GoogleMap
@@ -259,7 +259,7 @@ export function VenueLocatorMap() {
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
                 />
-                <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-[290px] bg-white/95 backdrop-blur-sm border border-[#C6A15B]/60 rounded-[4px] p-3 shadow-md flex flex-col gap-1">
+                <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-[300px] bg-white/95 backdrop-blur-sm border border-[#E6DCD2] border-t-2 border-t-[#C6A15B] p-3.5 shadow-lg flex flex-col gap-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 font-label text-[10px] font-bold uppercase tracking-[0.1em] text-[#775A1A]">
                       <MapPin className="w-3 h-3 text-[#641C32]" aria-hidden="true" />
@@ -294,10 +294,10 @@ export function VenueLocatorMap() {
                     setSelectedHubId(hub.id);
                     setInfoHubId(hub.id);
                   }}
-                  className={`text-left p-4 rounded-[4px] border transition-colors cursor-pointer flex flex-col gap-1.5 ${
+                  className={`text-left p-4 border transition-colors cursor-pointer flex flex-col gap-1.5 ${
                     active
-                      ? 'bg-[#0B0B0B] text-[#F8F4EC] border-[#C6A15B]'
-                      : 'bg-[#F8F4EC] text-[#0B0B0B] border-[#D9C1C4] hover:border-[#641C32]'
+                      ? 'bg-[#0B0B0B] text-[#F8F4EC] border-[#C6A15B] border-t-2 border-t-[#C6A15B]'
+                      : 'bg-[#FAF8F4] text-[#0B0B0B] border-[#E6DCD2] hover:border-[#C6A15B]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
