@@ -43,8 +43,17 @@ export interface PackageItem {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Wedding Stage' | 'Kirtan Setup' | 'Birthday Decoration' | 'Luxury Cars';
+  category:
+    | 'Weddings & Rituals'
+    | 'Sangeet & Galas'
+    | 'Bhajan & Devotional'
+    | 'Private Soirées'
+    | 'Luxury Arrivals & Travel';
   location: string;
+  venue: string;
+  season: string;
+  guestScale: string;
+  productionNote: string;
   imageUrl: string;
 }
 
@@ -578,88 +587,220 @@ export const SITE_CONFIG = {
   ] as PackageItem[],
   gallery: [
     {
-      id: 'g-wedding-1',
-      title: 'Royal Palace Wedding Mandap',
-      category: 'Wedding Stage',
-      location: 'Kanpur · Signature Showcase',
+      id: 'g-varmala-kanpur',
+      title: 'Twilight Courtyard Varmala',
+      category: 'Weddings & Rituals',
+      location: 'Kanpur, Uttar Pradesh',
+      venue: 'Royal Heritage Courtyard',
+      season: 'Winter Celebration',
+      guestScale: '480 Guests',
+      productionNote:
+        'Open-air circular oakwood phera deck ringed in fresh white jasmine, peach garden roses, and suspended warm-tungsten filament strings timed to twilight pyrotechnics.',
+      imageUrl: '/images/gallery_real_varmala_kanpur.jpg',
+    },
+    {
+      id: 'g-haldi-lucknow',
+      title: 'Sunlit Haveli Phoolon Ki Haldi',
+      category: 'Weddings & Rituals',
+      location: 'Lucknow, Uttar Pradesh',
+      venue: 'Sandstone Haveli Courtyard',
+      season: 'Spring Morning',
+      guestScale: '140 Guests',
+      productionNote:
+        'Hand-strung vivid marigold garlands framing carved sandstone arches, antique hammered brass urli bowls, and traditional woven carpets styled for candid family rituals.',
+      imageUrl: '/images/gallery_real_haldi_lucknow.jpg',
+    },
+    {
+      id: 'g-sangeet-udaipur',
+      title: 'Lakeside Sufi & Lantern Sangeet',
+      category: 'Sangeet & Galas',
+      location: 'Udaipur, Rajasthan',
+      venue: 'Lakefront Terrace Pavilion',
+      season: 'Autumn Gala',
+      guestScale: '320 Guests',
+      productionNote:
+        'Overhead geometric truss draped with 600 brass glass lanterns and mogra curtains above a custom inlaid black-and-gold dance floor with live Sufi stage acoustics.',
+      imageUrl: '/images/gallery_real_sangeet_udaipur.jpg',
+    },
+    {
+      id: 'g-estate-dinner-delhi',
+      title: 'Candlelit Estate Jubilee Table',
+      category: 'Private Soirées',
+      location: 'New Delhi NCR',
+      venue: 'Private Manor Lawn',
+      season: 'Dusk Soirée',
+      guestScale: '45 Guests',
+      productionNote:
+        'Single uninterrupted teakwood banquet table dressed in ivory linen runners, hand-blown crystal stemware, beeswax tapers in brushed brass holders, and white ranunculus.',
+      imageUrl: '/images/gallery_real_estate_dinner_delhi.jpg',
+    },
+    {
+      id: 'g-vintage-baraat-jaipur',
+      title: 'Heritage Rolls-Royce Porte-Cochère',
+      category: 'Luxury Arrivals & Travel',
+      location: 'Jaipur, Rajasthan',
+      venue: 'Palace Sandstone Portico',
+      season: 'Golden Hour Arrival',
+      guestScale: 'Baraat Procession',
+      productionNote:
+        '1930s cream-and-burgundy open-top Rolls-Royce dressed in fresh white tuberose, mogra, and blush rose garlands orchestrated with uniformed concierge stewards.',
+      imageUrl: '/images/gallery_real_vintage_baraat_jaipur.jpg',
+    },
+    {
+      id: 'g-yacht-soiree-dubai',
+      title: 'Marina Sunset Superyacht Lounge',
+      category: 'Luxury Arrivals & Travel',
+      location: 'Dubai Marina, UAE',
+      venue: 'Private Tri-Deck Charter',
+      season: 'Sunset Cruise',
+      guestScale: '35 Guests',
+      productionNote:
+        'Custom cream linen sun-deck seating, travertine low tables with brass hurricane lanterns, apricot garden roses, and bespoke maritime hospitality off Dubai Marina.',
+      imageUrl: '/images/gallery_real_yacht_soiree_dubai.jpg',
+    },
+    {
+      id: 'g-palace-mandap',
+      title: 'Royal Palace Sacred Mandap',
+      category: 'Weddings & Rituals',
+      location: 'Jaipur & Kanpur',
+      venue: 'Darbar Lawn Courtyard',
+      season: 'Royal Wedding',
+      guestScale: '550 Guests',
+      productionNote:
+        'Four-pillared carved heritage mandap crowned with cascading Mogra and crimson rose installations, warm amber pin-spotting, and tiered family amphitheatre seating.',
       imageUrl: '/images/hero_royal_wedding_1797146244868.jpg',
     },
     {
-      id: 'g-wedding-2',
-      title: 'Mughal Scalloped Arch Reception',
-      category: 'Wedding Stage',
-      location: 'Lucknow · Signature Showcase',
+      id: 'g-floral-aisle',
+      title: 'Secret Garden Rose Processional',
+      category: 'Weddings & Rituals',
+      location: 'Mussoorie & Delhi NCR',
+      venue: 'Botanical Estate Lawn',
+      season: 'Daylight Pheras',
+      guestScale: '220 Guests',
+      productionNote:
+        'Organic pastel English rose meadows lining a mirrored stone walkway leading toward an open-sky floral canopy framed by mature heritage trees.',
+      imageUrl: '/images/home_editorial_floral_aisle_1797147906758.jpg',
+    },
+    {
+      id: 'g-bride-portrait',
+      title: 'Couture Bridal Dressing Suite',
+      category: 'Weddings & Rituals',
+      location: 'Udaipur, Rajasthan',
+      venue: 'Palace Royal Chambers',
+      season: 'Afternoon Portrait',
+      guestScale: 'Bridal Hospitality',
+      productionNote:
+        'Curated heritage wardrobe styling, heirloom jewellery coordination, and calm natural-light bridal suite preparation before the twilight entry.',
+      imageUrl: '/images/home_editorial_royal_bride_portrait_1797147908933.jpg',
+    },
+    {
+      id: 'g-crystal-reception',
+      title: 'Crystal Chandelier Grand Reception',
+      category: 'Sangeet & Galas',
+      location: 'Mumbai & Delhi NCR',
+      venue: 'Five-Star Grand Ballroom',
+      season: 'Black-Tie Reception',
+      guestScale: '600 Guests',
+      productionNote:
+        'Architectural mirrored backdrop framed by tiered Bohemian crystal chandeliers, warm stage washes, and white-glove plated course service.',
+      imageUrl: '/images/home_editorial_crystal_reception_1797147906319.jpg',
+    },
+    {
+      id: 'g-mughal-stage',
+      title: 'Mughal Scalloped Arch Stage',
+      category: 'Sangeet & Galas',
+      location: 'Lucknow, Uttar Pradesh',
+      venue: 'Awadhi Heritage Lawn',
+      season: 'Winter Reception',
+      guestScale: '450 Guests',
+      productionNote:
+        'Custom scalloped Mughal arches layered in ivory silk draping, gilded architectural reliefs, and deep crimson velvet royal lounge seating.',
       imageUrl: '/images/luxury_wedding_stage_1797146246209.jpg',
     },
     {
-      id: 'g-wedding-3',
-      title: 'White & Gold Orchid Stage',
-      category: 'Wedding Stage',
-      location: 'Jaipur · Signature Showcase',
-      imageUrl: '/images/theme_white_gold_modern_1797146374749.jpg',
-    },
-    {
-      id: 'g-kirtan-1',
-      title: 'Traditional Spiritual Altar',
-      category: 'Kirtan Setup',
-      location: 'Kanpur · Signature Showcase',
+      id: 'g-kirtan-altar',
+      title: 'Sacred Marigold & Brass Altar',
+      category: 'Bhajan & Devotional',
+      location: 'Kanpur, Uttar Pradesh',
+      venue: 'Private Residence & Ashram',
+      season: 'Evening Sandhya',
+      guestScale: '180 Guests',
+      productionNote:
+        'Serene temple-carved sanctum glowing with traditional brass diyas, fragrant marigold garlands, acoustic mandali audio, and elder-friendly bolster seating.',
       imageUrl: '/images/bhajan_kirtan_setup_1797146247315.jpg',
     },
     {
-      id: 'g-kirtan-2',
+      id: 'g-radha-krishna-jhula',
       title: 'Divine Radha Krishna Jhula',
-      category: 'Kirtan Setup',
-      location: 'Kanpur · Signature Showcase',
+      category: 'Bhajan & Devotional',
+      location: 'Kanpur & Vrindavan',
+      venue: 'Heritage Mandap Hall',
+      season: 'Janmashtami & Satsang',
+      guestScale: '240 Guests',
+      productionNote:
+        'Hand-woven fresh mogra and rose swing altar accented with peacock-toned silk drapes, gentle incense choreography, and organised prasad hospitality.',
       imageUrl: '/images/theme_radha_krishna_jhula_1797146376863.jpg',
     },
     {
-      id: 'g-kirtan-3',
+      id: 'g-rajwada-devotional',
       title: 'Rajwada Devotional Courtyard',
-      category: 'Kirtan Setup',
-      location: 'Lucknow · Signature Showcase',
+      category: 'Bhajan & Devotional',
+      location: 'Lucknow & Jaipur',
+      venue: 'Haveli Verandah',
+      season: 'Morning Mata Ki Chowki',
+      guestScale: '160 Guests',
+      productionNote:
+        'Regal crimson and antique-gold backdrops paired with traditional brass bells, diyas, and seamless sound balancing for devotional singers.',
       imageUrl: '/images/theme_rajwada_heritage_1797146376050.jpg',
     },
     {
-      id: 'g-birthday-1',
-      title: 'Luxury Black & Gold Soirée',
-      category: 'Birthday Decoration',
-      location: 'Kanpur · Signature Showcase',
+      id: 'g-black-gold-soiree',
+      title: 'Noir & Burnished Gold Milestone',
+      category: 'Private Soirées',
+      location: 'Kanpur, Uttar Pradesh',
+      venue: 'Private Club Ballroom',
+      season: '50th Birthday Gala',
+      guestScale: '130 Guests',
+      productionNote:
+        'Sculptural black matte paneling contrasted with brushed champagne gold arcs, candlelit cocktail islands, and bespoke lounge zones.',
       imageUrl: '/images/birthday_black_gold_1797146245965.jpg',
     },
     {
-      id: 'g-birthday-2',
-      title: 'Fairytale Milestone Cake Arch',
-      category: 'Birthday Decoration',
-      location: 'Lucknow · Signature Showcase',
-      imageUrl: '/images/royal_kids_birthday_1797146547220.jpg',
+      id: 'g-mehendi-courtyard',
+      title: 'Sun-Dappled Mehendi Bazaar Lounge',
+      category: 'Private Soirées',
+      location: 'Goa & Kanpur',
+      venue: 'Poolside Garden Terrace',
+      season: 'Afternoon Celebration',
+      guestScale: '190 Guests',
+      productionNote:
+        'Artisanal block-print cushions, hand-embroidered parasols, cane canopies, and chilled botanical welcome counters for a relaxed afternoon gathering.',
+      imageUrl: '/images/bridal_mehendi_courtyard_lounge_1797146955000.jpg',
     },
     {
-      id: 'g-birthday-3',
-      title: 'Candlelit Romantic Celebration',
-      category: 'Birthday Decoration',
-      location: 'Delhi NCR · Signature Showcase',
-      imageUrl: '/images/romantic_anniversary_dinner_1797146547650.jpg',
-    },
-    {
-      id: 'g-car-1',
-      title: 'Exotic Sports Car Arrival Fleet',
-      category: 'Luxury Cars',
-      location: 'Kanpur & Lucknow · Concierge',
-      imageUrl: '/images/luxury_sports_car_arrival_1797146244763.jpg',
-    },
-    {
-      id: 'g-car-2',
-      title: 'Royal Helicopter Grand Entry',
-      category: 'Luxury Cars',
-      location: 'Jaipur & Udaipur · Concierge',
+      id: 'g-helicopter-entry',
+      title: 'Royal Helicopter Baraat Entry',
+      category: 'Luxury Arrivals & Travel',
+      location: 'Jaipur & Udaipur',
+      venue: 'Private Resort Helipad',
+      season: 'Grand Procession',
+      guestScale: 'Full Aviation Protocol',
+      productionNote:
+        'Complete DGCA airspace clearances, floral-rimmed temporary landing pad preparation, wind-coordinated petal showers, and ground security.',
       imageUrl: '/images/luxury_helicopter_entry_1797146547742.jpg',
     },
     {
-      id: 'g-car-3',
-      title: 'Private Jet Charter Concierge',
-      category: 'Luxury Cars',
-      location: 'India & Dubai · Concierge',
-      imageUrl: '/images/luxury_private_jet_1797146545393.jpg',
+      id: 'g-amalfi-honeymoon',
+      title: 'Amalfi Coast Private Yacht Escape',
+      category: 'Luxury Arrivals & Travel',
+      location: 'Positano & Amalfi, Italy',
+      venue: 'Mediterranean Coastal Charter',
+      season: 'Post-Wedding Honeymoon',
+      guestScale: 'Bespoke Couple Itinerary',
+      productionNote:
+        'Tailor-made post-wedding European escape uniting private coastal charters, cliffside five-star suites, and seamless concierge transfers.',
+      imageUrl: '/images/honeymoon_amalfi_coast_yacht_1797147766003.jpg',
     },
   ] as GalleryItem[],
 };
