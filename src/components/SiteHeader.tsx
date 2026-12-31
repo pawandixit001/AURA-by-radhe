@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG, type PageRoute } from '../config/siteConfig';
+import { preloadGalleryEntry } from '../utils/galleryMedia';
 
 interface SiteHeaderProps {
   currentRoute: PageRoute;
@@ -50,11 +51,16 @@ export function SiteHeader({
         >
           {NAV_LINKS.map((link) => {
             const active = currentRoute === link.route;
+            const onIntent =
+              link.route === '/gallery' ? preloadGalleryEntry : undefined;
             return (
               <button
                 key={link.route}
                 type="button"
                 onClick={() => handleNav(link.route)}
+                onMouseEnter={onIntent}
+                onFocus={onIntent}
+                onTouchStart={onIntent}
                 className={`font-label text-[12px] font-bold uppercase tracking-[0.09em] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer pb-1 border-b ${
                   active
                     ? 'text-[#C6A15B] border-[#C6A15B]'

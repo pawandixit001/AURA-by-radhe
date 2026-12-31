@@ -4,6 +4,7 @@ import {
   getWhatsAppLink,
   type PageRoute,
 } from '../config/siteConfig';
+import { preloadGalleryEntry } from '../utils/galleryMedia';
 
 interface SiteFooterProps {
   onNavigate: (route: PageRoute) => void;
@@ -54,16 +55,22 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
               Explore Pages
             </span>
             <div className="grid grid-cols-2 gap-2.5 font-body text-[14px] text-[#C9C6C5]">
-              {FOOTER_PAGES.map((p) => (
-                <button
-                  key={p.route}
-                  type="button"
-                  onClick={() => onNavigate(p.route)}
-                  className="text-left hover:text-[#C6A15B] transition-colors cursor-pointer"
-                >
-                  {p.label}
-                </button>
-              ))}
+              {FOOTER_PAGES.map((p) => {
+                const onIntent = p.route === '/gallery' ? preloadGalleryEntry : undefined;
+                return (
+                  <button
+                    key={p.route}
+                    type="button"
+                    onClick={() => onNavigate(p.route)}
+                    onMouseEnter={onIntent}
+                    onFocus={onIntent}
+                    onTouchStart={onIntent}
+                    className="text-left hover:text-[#C6A15B] transition-colors cursor-pointer"
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 

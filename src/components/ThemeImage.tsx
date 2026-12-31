@@ -1,26 +1,39 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 
 interface ThemeImageProps {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
   fallbackLabel?: string;
   priority?: boolean;
+  instant?: boolean;
 }
 
 export function ThemeImage({
   src,
+  fallbackSrc,
   alt,
   className = '',
   fallbackLabel,
   priority = false,
+  instant = false,
 }: ThemeImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [currentSrc, setCurrentSrc] = useState(src);
+  const [loaded, setLoaded] = useState(instant);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
+    setCurrentSrc(src);
     setHasError(false);
-  }, [src]);
+    if (instant || (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0)) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src, instant]);
 
   if (hasError) {
     return (
@@ -39,14 +52,22 @@ export function ThemeImage({
 
   return (
     <img
-      src={src}
+      ref={imgRef}
+      src={currentSrc}
       alt={alt}
       loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
+      decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}
       referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
+      onLoad={() => setLoaded(true)}
+      onError={() => {
+        if (fallbackSrc && currentSrc !== fallbackSrc) {
+          setCurrentSrc(fallbackSrc);
+        } else {
+          setHasError(true);
+        }
+      }}
+      className={`${className} transition-opacity duration-200 ${loaded ? 'opacity-100' : 'opacity-0'}`}
     />
   );
 }
