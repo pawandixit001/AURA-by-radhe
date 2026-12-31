@@ -122,7 +122,7 @@ export const SITE_CONFIG = {
     {
       title: '03. Transparent Packages',
       description:
-        'Thoughtfully structured tiers starting from ₹49,999 up to full destination wedding management, tailored clearly around your venue, guest count, and vision.',
+        'Thoughtfully structured tiers starting from ₹5 Lakh up to full destination wedding management, tailored clearly around your venue, guest count, and vision.',
     },
     {
       title: '04. Dedicated NRI & Corporate Desk',
@@ -526,7 +526,7 @@ export const SITE_CONFIG = {
     {
       id: 'silver',
       name: 'Silver',
-      startingPrice: '₹49,999',
+      startingPrice: '₹5 Lakh',
       idealFor: 'Intimate birthdays, home kirtans & baby showers',
       features: [
         'Curated backdrop & focal stage styling',
@@ -536,12 +536,12 @@ export const SITE_CONFIG = {
         'Customised colour palette matching your venue',
       ],
       whatsappText:
-        'Hello AURA by Radhe, I would like a free quote for the Silver Package (Starting From ₹49,999).',
+        'Hello AURA by Radhe, I would like a free quote for the Silver Package (Starting From ₹5 Lakh).',
     },
     {
       id: 'gold',
       name: 'Gold',
-      startingPrice: '₹1,25,000',
+      startingPrice: '₹10 Lakh',
       idealFor: 'Engagements, anniversaries & grand family events',
       features: [
         'Designer floral & drape stage architecture',
@@ -551,12 +551,12 @@ export const SITE_CONFIG = {
         'Priority WhatsApp planning concierge',
       ],
       whatsappText:
-        'Hello AURA by Radhe, I would like a free quote for the Gold Package (Starting From ₹1,25,000).',
+        'Hello AURA by Radhe, I would like a free quote for the Gold Package (Starting From ₹10 Lakh).',
     },
     {
       id: 'royal',
       name: 'Royal',
-      startingPrice: '₹2,75,000',
+      startingPrice: '₹15 Lakh',
       idealFor: 'Royal weddings, sangeet nights & corporate galas',
       featured: true,
       features: [
@@ -567,12 +567,12 @@ export const SITE_CONFIG = {
         'Optional luxury car & venue booking assistance',
       ],
       whatsappText:
-        'Hello AURA by Radhe, I would like a free quote for the Royal Package (Starting From ₹2,75,000).',
+        'Hello AURA by Radhe, I would like a free quote for the Royal Package (Starting From ₹15 Lakh).',
     },
     {
       id: 'complete-wedding',
       name: 'Complete Wedding',
-      startingPrice: '₹5,50,000',
+      startingPrice: '₹20 Lakh',
       idealFor: 'Multi-day weddings & NRI destination celebrations',
       features: [
         'End-to-end Haldi, Mehendi, Sangeet & Wedding planning',
@@ -582,7 +582,7 @@ export const SITE_CONFIG = {
         'Bespoke honeymoon itinerary consultation included',
       ],
       whatsappText:
-        'Hello AURA by Radhe, I would like a free quote for the Complete Wedding Package (Starting From ₹5,50,000).',
+        'Hello AURA by Radhe, I would like a free quote for the Complete Wedding Package (Starting From ₹20 Lakh).',
     },
   ] as PackageItem[],
   gallery: [

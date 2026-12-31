@@ -203,7 +203,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               value: `${SITE_CONFIG.coreServices.length} Curated Services`,
             },
             { label: 'Signature Aesthetics', value: '26 Unique Themes' },
-            { label: 'Packages Beginning At', value: '₹49,999 Onwards' },
+            { label: 'Packages Beginning At', value: '₹5 Lakh Onwards' },
           ].map((stat, idx) => (
             <div
               key={stat.label}

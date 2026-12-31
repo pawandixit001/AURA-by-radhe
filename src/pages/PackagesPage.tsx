@@ -73,7 +73,7 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
       >
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-7 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[#C6A15B]/25">
           {[
-            { label: 'Starting Tiers', value: 'From ₹49,999' },
+            { label: 'Starting Tiers', value: 'From ₹5 Lakh' },
             { label: 'Bespoke Proposals', value: 'Above ₹50 Lakh+' },
             { label: 'Pricing Approach', value: 'Starting Prices Only' },
             { label: 'First Consultation', value: 'Complimentary' },

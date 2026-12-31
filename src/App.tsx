@@ -44,7 +44,7 @@ const ROUTE_META: Record<PageRoute, { title: string; description: string }> = {
   '/packages': {
     title: 'Packages & Pricing | Silver, Gold, Royal & Complete Wedding',
     description:
-      'Transparent starting packages: Silver ₹49,999, Gold ₹1,25,000, Royal ₹2,75,000, and Complete Wedding ₹5,50,000 by AURA by Radhe.',
+      'Transparent starting packages: Silver ₹5 Lakh, Gold ₹10 Lakh, Royal ₹15 Lakh, and Complete Wedding ₹20 Lakh by AURA by Radhe.',
   },
   '/gallery': {
     title: 'Gallery | Wedding Stages, Kirtan & Luxury Cars — AURA by Radhe',

@@ -115,7 +115,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Pricing & Booking',
     question: 'What are your starting package tiers and what do they cover?',
     answer:
-      'Our transparent starting tiers are Silver (from ₹49,999 for intimate birthdays, home kirtans, and baby showers), Gold (from ₹1,25,000 for engagements and grand family events), Royal (from ₹2,75,000 for royal weddings, sangeets, and corporate galas), and Complete Wedding (from ₹5,50,000 for multi-day weddings and NRI destination celebrations). Final quotes depend on venue size, guest count, floral volume, and travel logistics.',
+      'Our transparent starting tiers are Silver (from ₹5 Lakh for intimate birthdays, home kirtans, and baby showers), Gold (from ₹10 Lakh for engagements and grand family events), Royal (from ₹15 Lakh for royal weddings, sangeets, and corporate galas), and Complete Wedding (from ₹20 Lakh for multi-day weddings and NRI destination celebrations). Final quotes depend on venue size, guest count, floral volume, and travel logistics.',
   },
   {
     id: 'faq-custom-quote',
